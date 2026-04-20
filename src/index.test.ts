@@ -16,7 +16,7 @@ async function process(html: string) {
 describe("rehype-schematex", () => {
   it("replaces schematex code blocks with SVG", async () => {
     const html = `<pre><code class="language-schematex">genogram
-[Alice]f</code></pre>`;
+  alice [female]</code></pre>`;
     const out = await process(html);
     expect(out).toContain("schematex-diagram");
     expect(out).toContain("<svg");
@@ -42,7 +42,7 @@ describe("rehype-schematex", () => {
 
   it("respects custom language option", async () => {
     const html = `<pre><code class="language-diagram">genogram
-[Alice]f</code></pre>`;
+  alice [female]</code></pre>`;
     const result = await unified()
       .use(rehypeParse, { fragment: true })
       .use(rehypeSchematex, { languages: ["diagram"] })
